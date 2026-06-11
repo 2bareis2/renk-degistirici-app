@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renk Değiştirici</title>
+    <style>
+        /* Sayfa yüklendiğinde arka planın tamamen siyah olması ve elemanların ortalanması */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.5s ease; /* Renk değişiminin yumuşak olması için geçiş efekti */
+        }
+
+        /* Butonları yan yana tutan ve aralarında boşluk bırakan kapsayıcı */
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Butonların genel tasarımı */
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff; /* Yazı rengi beyaz */
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        /* Butonların üzerine gelindiğinde hafifçe büyümesi efekti */
+        .btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* Butonların kendilerine özel renkleri */
+        .btn-blue {
+            background-color: #0000ff; /* Mavi */
+        }
+
+        .btn-red {
+            background-color: #ff0000; /* Kırmızı */
+        }
+
+        .btn-green {
+            background-color: #008000; /* Yeşil */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- onclick öznitelikleri ile tıklandığında çalışacak JavaScript fonksiyonunu tetikliyoruz -->
+        <button class="btn btn-blue" onclick="changeBackgroundColor('#0000ff')">Mavi</button>
+        <button class="btn btn-red" onclick="changeBackgroundColor('#ff0000')">Kırmızı</button>
+        <button class="btn btn-green" onclick="changeBackgroundColor('#008000')">Yeşil</button>
+    </div>
+
+    <script>
+        // Tıklanan butonun rengine göre arka planı değiştiren fonksiyon
+        function changeBackgroundColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+    </script>
+
+</body>
+</html>
